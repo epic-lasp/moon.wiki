@@ -1,8 +1,8 @@
-**Diviner Data Processing Notes (JPL version)**
+# Diviner Data Processing Notes (JPL version)
 
 Paul Hayne, JPL -- June 11, 2015
 
-**Logging in:**
+## Logging in
 
 For access to the Diviner team data system, you have two options:
 
@@ -29,18 +29,22 @@ For access to the Diviner team data system, you have two options:
 To log in to one of the files servers, simply ssh using the "-Y" flag to
 pass display information for your screen:
 
+```bash
 phayne\@localhost:\~\$ ssh -Y cabeus
+```
 
 or more explicitly,
 
+```bash
 phayne\@localhost:\~\$ ssh -Y username\@cabeus.jpl.nasa.gov
+```
 
 If you are off-lab, you must be connected to the VPN. If you cannot get
 onto the JPL VPN, just connect to UCLA instead:
 
 phayne\@localhost:\~\$ ssh -Y username\@luna1.diviner.ucla.edu
 
-**Using divdata**
+## Using divdata
 
 The program divdata is at the core of the data processing pipeline. A
 basic help message is displayed by simply typing "divdata" with no
@@ -72,7 +76,7 @@ on pipes can be found here:
 Below are several examples of using divdata to access the database,
 apply constraints, and output the results in a useful format.
 
-***Example 1: Diurnal temperature cycle at a specific location***
+### Example 1: Diurnal temperature cycle at a specific location
 
 The following query applies constraints on the date, longitude,
 latitude, and channel \#, in order to pull out local time and Tb for all
@@ -203,7 +207,7 @@ errorbar(loctime,tbmean,tbstd,tbstd,\'sr\',\'markerfacecolor\',\'r\')
 
 ![](media/image2.png){width="6.0in" height="4.722916666666666in"}
 
-***Example 2: Using pread and descriptor files***
+### Example 2: Using pread and descriptor files
 
 Often we end up running very similar data queries multiple times, with
 slight modifications towards the end of the query. For example, we might
@@ -248,7 +252,7 @@ like:
 ![](media/image3.png){width="4.36124343832021in"
 height="2.8928576115485565in"}
 
-***Example 3: Making maps with pbin3d***
+### Example 3: Making maps with pbin3d
 
 There's a pipes tool called pbin3d, which we use to "bin" the data along
 up to three dimensions. Most often, we treat the first two dimensions as
