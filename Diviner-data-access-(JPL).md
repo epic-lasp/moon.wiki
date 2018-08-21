@@ -1,46 +1,41 @@
 Paul Hayne, JPL -- June 11, 2015
 
+Adapted for this Wiki by K.-Michael Aye, LASP -- August 21, 2018
+
 ## Logging in
 
 For access to the Diviner team data system, you have two options:
 
-1.  Use the web query
+### 1. Use the web query (requires login credentials)
+   * Link: https://luna1.diviner.ucla.edu/divproc/rel/pipetext?op=begin&cat=rdr
+   * This option is great for simple one-time queries, but gets cumbersome quickly if you are doing serious data processing
 
-    a.  Link:
-        https://luna1.diviner.ucla.edu/divproc/rel/pipetext?op=begin&cat=rdr
+### 2. Use the command line interface and "pipes" tools
+Both the UCLA and JPL servers should work in exactly the same way:
+* UCLA: luna{i}.diviner.ucla.edu (where i={1, 2} )
+* JPL: cabeus.jpl.nasa.gov
 
-    b.  This option is great for simple one-time queries, but gets
-        cumbersome quickly if you are doing serious data processing
-
-2.  Use the command line interface and "pipes" tools
-
-    c.  Both the UCLA and JPL servers should work in exactly the same
-        way:
-
-        i.  UCLA: luna\[i\].diviner.ucla.edu (where \[i\] is 1 or 2)
-
-        ii. JPL: cabeus.jpl.nasa.gov
-
-    d.  This option is tricky to learn, but much more powerful than the
-        web query
+This option is tricky to learn, but much more powerful than the web query.
 
 To log in to one of the files servers, simply ssh using the "-Y" flag to
 pass display information for your screen:
 
 ```bash
-phayne\@localhost:\~\$ ssh -Y cabeus
+phayne@localhost:~$ ssh -Y cabeus
 ```
 
 or more explicitly,
 
 ```bash
-phayne\@localhost:\~\$ ssh -Y username\@cabeus.jpl.nasa.gov
+phayne@localhost:~$ ssh -Y username@cabeus.jpl.nasa.gov
 ```
 
 If you are off-lab, you must be connected to the VPN. If you cannot get
 onto the JPL VPN, just connect to UCLA instead:
 
-phayne\@localhost:\~\$ ssh -Y username\@luna1.diviner.ucla.edu
+```bash
+phayne@localhost:~$ ssh -Y username@luna1.diviner.ucla.edu
+```
 
 ## Using divdata
 
