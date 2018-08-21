@@ -1,5 +1,3 @@
-# Diviner Data Processing Notes (JPL version)
-
 Paul Hayne, JPL -- June 11, 2015
 
 ## Logging in
