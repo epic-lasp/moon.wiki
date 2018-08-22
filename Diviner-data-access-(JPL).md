@@ -45,12 +45,70 @@ A basic help message is displayed by simply typing "divdata" with no options:
 
 ```bash
 phayne@cabeus:data$ divdata
+Using new divbase
 
 Quick info:
 
-divdata (No arguments, prints this usage statement)
+divdata      (No arguments, prints this usage statement)
 
-divdata \[type=datatype\] fields (to just print out selectable fields)
+divdata [type=datatype] fields   (to just print out selectable fields)
+
+----
+
+Piping data into other pipes commands:
+
+divdata [type=datatype] [noindex] daterange=BEGIN,END [clat=MIN,MAX] [c=MIN,MAX]
+            [FIELD=MIN,MAX FIELD=MIN,MAX ...] | PIPES_COMMANDS ...
+
+    BEGIN and END for daterange can be the following format:
+        YYYYMM     - A month, gets you all the days in that month.
+        YYYYMMDD   - A day,   gets you all the hours in that day.
+        YYYYMMDDHH - An hour, gets you all the minutes in that hour.
+    If BEGIN and END are equal, e.g. 200907, you can just use: daterange=200907
+    Multiple daterange=BEGIN,END arguments specify disjoint times.
+
+    Other fields (except for 'c', only one instance of each may be allowed):
+
+    clat=MIN,MAX  - Center latitude of observation, greatly improves performance
+
+    c=MIN,MAX     - Channel number, greatly improves performance
+                    You can specify multiple arguments for this, e.g.:
+                        c=1,1 c=5,6 c=8,9
+                    but don't mix inclusive (MIN<=MAX) with exclusive (MIN>MAX)
+
+    FIELD=MIN,MAX - Any other FIELD in the dataset,
+                        moderately improves performance
+
+    type=DATATYPE - Output data format.  Default is 'div38'.
+
+    noindex - Do not use indexing to match data constraints.
+              Significantly SLOWS DOWN your data access.
+              Use only for debugging, a sanity check to make
+              sure you are getting all your data.   Using this
+              option *should* not alter your results except in
+              terms of speed.  Let us know otherwise.
+
+    nodel - Do not delete the catfile this program creates.
+
+    debug=N - Debug level where N is one of:
+                0 - Normal, only high level messages.
+                1 - Detailed
+                2 - Extra detailed.
+
+              All debugging messages are printed to standard error.
+
+A note on constraints:
+
+    When specifying a MIN,MAX, if MIN<=MAX, you get all the data
+    between MIN and MAX, inclusively.   If MIN>MAX, you get all
+    the data OUTSIDE of the inclusive MIN,MAX range.   Examples:
+
+    clat=-70,50 - All latitudes between -70 and 50, inclusively.
+    clat=50,-70 - (-90,-70.0000000001) + (50.0000000001,90)
+
+    c=3,3 - Channel 3 only.
+    c=3,5 - Channels 3,4,5
+    c=5,3 - Channels 1,2,6,7,8,9
 ```
 
 Here is the basic pipeline concept behind the Diviner data processing
