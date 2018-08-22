@@ -39,19 +39,19 @@ phayne@localhost:~$ ssh -Y username@luna1.diviner.ucla.edu
 
 ## Using divdata
 
-The program divdata is at the core of the data processing pipeline. A
-basic help message is displayed by simply typing "divdata" with no
-options:
+The program divdata is at the core of the data processing pipeline.
 
-phayne\@cabeus:data\$ divdata
+A basic help message is displayed by simply typing "divdata" with no options:
+
+```bash
+phayne@cabeus:data$ divdata
 
 Quick info:
 
 divdata (No arguments, prints this usage statement)
 
 divdata \[type=datatype\] fields (to just print out selectable fields)
-
-...
+```
 
 Here is the basic pipeline concept behind the Diviner data processing
 system:
@@ -64,7 +64,7 @@ conversion, averaging, histograms, etc). Pipes can be linked end-on-end
 to apply multiple processing steps in one command line. More information
 on pipes can be found here:
 
-[[http://luna1.diviner.ucla.edu/\~marks/pipes.html]{.underline}](http://luna1.diviner.ucla.edu/~marks/pipes.html)
+http://luna1.diviner.ucla.edu/~marks/pipes.html
 
 Below are several examples of using divdata to access the database,
 apply constraints, and output the results in a useful format.
@@ -72,12 +72,14 @@ apply constraints, and output the results in a useful format.
 ### Example 1: Diurnal temperature cycle at a specific location
 
 The following query applies constraints on the date, longitude,
-latitude, and channel \#, in order to pull out local time and Tb for all
+latitude, and channel #, in order to pull out local time and Tb for all
 channel-7 data within a 1°x1° box:
 
-phayne\@cabeus:data\$ divdata daterange=20090601,20100630 clat=0,1
-clon=0,1 c=7,7 af=0,199 cemis=0,10 \| pextract extract=cloctime,tb \|
-pprint \> mydata\_c7.txt
+```bash
+phayne\@cabeus:data\$ divdata daterange=20090601,20100630 clat=0,1 clon=0,1 c=7,7 af=0,199 cemis=0,10 
+    | pextract extract=cloctime,tb 
+    | pprint > mydata_c7.txt
+```
 
 Let's look at each step in this command:
 
